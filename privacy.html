@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis Privacy Shield — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --accent: #14B8A6; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px;
+         margin: 0 auto; padding: 32px 20px 64px; color: #0B1220; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #E5E7EB; background: #0B1220; } }
+  h1 { font-size: 1.8rem; line-height: 1.25; }
+  h2 { margin-top: 2rem; font-size: 1.25rem; border-top: 1px solid #8884; padding-top: 1.2rem; }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #8886; padding: 6px 10px; text-align: left; vertical-align: top; }
+  blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 4px solid var(--accent); background: #14B8A61a; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<h1>Aegis Privacy Shield — Privacy Policy</h1>
+<p><strong>Effective date:</strong> 7 December 2026
+<strong>App:</strong> Aegis Privacy Shield (package <code>com.techwithadvait.aegis</code>)
+<strong>Developer:</strong> Somendra Kumar Patil · Contact: <a href="mailto:techwithadvait13@gmail.com">techwithadvait13@gmail.com</a> · Bhilai, Chhattisgarh, India</p>
+<h2>The short version</h2>
+<ul>
+<li>Aegis works on your phone. It has <strong>no account, no ads, and no analytics or advertising SDKs</strong>.</li>
+<li>What Aegis learns about your phone (your apps, their permissions, your settings, Safe Zones, nearby
+  Bluetooth trackers, block counts) is <strong>stored only on your phone, encrypted</strong>, and is never uploaded.</li>
+<li>Aegis <strong>never sells or shares your data</strong>, and never uses it for advertising.</li>
+<li>A few features must talk to outside services to work. Each one is listed below, with exactly what is sent.</li>
+<li>You can delete everything at any time in <strong>Settings → Delete all my data</strong>.</li>
+</ul>
+<h2>1. Data stored only on your phone</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Why</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List of installed apps and the permissions they hold, and changes to those permissions</td>
+<td>Privacy audit, Privacy Score, alerts</td>
+<td>Until you delete it; history follows your retention setting (7, 30 or 90 days, or forever)</td>
+</tr>
+<tr>
+<td>Your per-app location rules and privacy profiles</td>
+<td>Location Control</td>
+<td>Until you change or delete them</td>
+</tr>
+<tr>
+<td>Safe Zones and Fake Zone sessions</td>
+<td>Fake Zone</td>
+<td>Zone centres are stored rounded to about 150 m, never as exact coordinates</td>
+</tr>
+<tr>
+<td>Number of blocked lookups per app per day</td>
+<td>Network Armor statistics</td>
+<td>Your retention setting</td>
+</tr>
+<tr>
+<td>Trusted Wi-Fi networks</td>
+<td>Auto-protect on untrusted Wi-Fi</td>
+<td>Stored only as a salted hash of the network name</td>
+</tr>
+<tr>
+<td>Bluetooth tracker sightings</td>
+<td>Tracker Radar</td>
+<td>At most 7 days; device identifiers are stored only as salted hashes</td>
+</tr>
+<tr>
+<td>Alerts and Privacy Score history</td>
+<td>Dashboard</td>
+<td>Your retention setting</td>
+</tr>
+<tr>
+<td>Settings, consent records, Pro status cache</td>
+<td>App behaviour</td>
+<td>Until you delete all data</td>
+</tr>
+</tbody>
+</table>
+<p>This data is kept in a database encrypted with SQLCipher. Its key is protected by Android Keystore on your
+phone. Android backup and device-to-device transfer of this data are turned off.</p>
+<p>Aegis <strong>does not</strong> record which websites you visit or the domain names apps look up. Network Armor checks
+each lookup in memory and keeps only a count of blocked lookups per app per day.</p>
+<h2>2. Data that leaves your phone</h2>
+<p>Aegis only sends data off your phone for these features:</p>
+<ol>
+<li><strong>Encrypted DNS (Network Armor, when you turn it on).</strong> The names of websites and services your apps
+   look up are sent, encrypted, to the DNS provider you choose: Quad9 (default, Switzerland), Cloudflare or
+   AdGuard (unfiltered). The provider sees each lookup and your IP address, as any DNS provider does. Aegis
+   does not receive or keep this data. See each provider's privacy policy.</li>
+<li><strong>Leak test (only when you tap it).</strong> Your phone asks <code>api.ipify.org</code> for your public IP address so the app
+   can show it to you. ipify sees your IP address. Aegis does not store it.</li>
+<li><strong>Subscription check (Aegis Pro).</strong> When you buy, restore or reopen Pro, Aegis sends Google Play's
+   purchase token, the product ID and the app's package name to our verification service (a Supabase Edge
+   Function). It asks the Google Play Developer API whether the subscription is active and returns yes/no
+   and the expiry date. The token is <strong>not stored and not logged</strong> by our function. Our hosting provider
+   (Supabase) may keep standard short-lived request logs, such as time and IP address, for security.
+   Payment itself is handled entirely by Google Play under Google's privacy policy; Aegis never sees your
+   payment details.</li>
+<li><strong>Map tiles (Safe Zone picker).</strong> Showing the map downloads map images from the map provider configured
+   in the app. The provider sees your IP address and which map area is shown. Aegis does not send your
+   device location to it.</li>
+<li><strong>Emergency Mode (only when you tap Share).</strong> Aegis reads your location once and opens Android's share
+   sheet with a Google Maps link. You choose who receives it. Aegis does not keep the location.</li>
+</ol>
+<p>Aegis does not upload raw GPS coordinates, location history, app usage, contacts, call logs, SMS, browsing
+history, IP addresses or persistent device identifiers.</p>
+<h2>3. Permissions and why they are needed</h2>
+<ul>
+<li><strong>Location (approximate and, optionally, precise; only while you use the app):</strong> choosing Safe Zones,
+  Emergency location sharing, trusted Wi-Fi and Bluetooth tracker checks. Aegis never requests background
+  location.</li>
+<li><strong>Query installed apps:</strong> the privacy audit needs to see every installed app and the permissions it holds.
+  The list stays on your phone.</li>
+<li><strong>VPN (Network Armor):</strong> Android only lets an app inspect DNS lookups through its VPN feature. The VPN
+  runs on your phone; it does not route your traffic through a remote server and does not hide your IP
+  address. It never blocks or changes ads.</li>
+<li><strong>Mock location (Fake Zone, Pro):</strong> only if you select Aegis as the mock location app in Developer options.</li>
+<li><strong>Bluetooth scan:</strong> detecting unknown Bluetooth trackers that may be travelling with you.</li>
+<li><strong>Notifications, foreground services, start at boot:</strong> showing status for running protection and alerts.</li>
+<li><strong>Biometrics:</strong> optional app lock.</li>
+</ul>
+<p>Aegis shows an in-app explanation before each sensitive permission, and you can say no.</p>
+<h2>4. Sharing and selling</h2>
+<p>Aegis does not sell, rent or share personal data with anyone, and does not use it for advertising or
+profiling. The VPN is never used to collect, sell or monetise data.</p>
+<h2>5. Your choices and rights</h2>
+<ul>
+<li><strong>Delete:</strong> Settings → Delete all my data removes the database, its key and all settings. Uninstalling the
+  app has the same effect.</li>
+<li><strong>Retention:</strong> choose 7, 30 or 90 days, or forever, in Settings.</li>
+<li><strong>Withdraw consent:</strong> turn off Network Armor, Tracker Radar or Fake Zone at any time, or revoke
+  permissions in Android Settings.</li>
+<li><strong>Subscription:</strong> cancel at any time in Google Play → Payments &amp; subscriptions.</li>
+</ul>
+<p>Because Aegis holds no account and keeps your data on your phone, we cannot see, export or delete it for you
+remotely; the controls above put that in your hands. For questions or complaints, including under India's
+Digital Personal Data Protection Act 2023 or other applicable laws, contact <a href="mailto:techwithadvait13@gmail.com">techwithadvait13@gmail.com</a>.</p>
+<h2>6. Children</h2>
+<p>Aegis is not directed at children under 13 and does not knowingly collect their data.</p>
+<h2>7. Security</h2>
+<p>On-device data is encrypted at rest. Network requests use HTTPS. No method is perfectly secure, but Aegis is
+built so that there is no central store of your data to breach.</p>
+<h2>8. Changes</h2>
+<p>We will update this page and its effective date if anything changes, and show a notice in the app for any
+material change.</p>
+</body>
+</html>
